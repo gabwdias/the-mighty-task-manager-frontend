@@ -1,8 +1,7 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
+import { useEffect, useState } from "react";
 import "./App.css";
 import TaskItem from "./components/TaskItem";
+import axios from "axios";
 
 const App = () => {
     const [taskList, setTaskList] = useState([
@@ -17,6 +16,20 @@ const App = () => {
             isCompleted: false,
         },
     ]);
+
+    const fetchTasks = async () => {
+        try {
+            const { data } = await axios.get("http://localhost:8000/tasks");
+            console.log(data);
+            setTaskList(data);
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
+    useEffect(() => {
+        fetchTasks();
+    }, []);
 
     return (
         <>
