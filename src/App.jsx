@@ -4,18 +4,7 @@ import TaskItem from "./components/TaskItem";
 import axios from "axios";
 
 const App = () => {
-    const [taskList, setTaskList] = useState([
-        {
-            id: "1",
-            description: "Task 1",
-            isCompleted: true,
-        },
-        {
-            id: "2",
-            description: "Task 2",
-            isCompleted: false,
-        },
-    ]);
+    const [taskList, setTaskList] = useState([]);
 
     const fetchTasks = async () => {
         try {
