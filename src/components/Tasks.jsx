@@ -25,7 +25,7 @@ const Tasks = () => {
             <h2>My latest tasks</h2>
             <div className="last-tasks">
                 <h3>Last tasks</h3>
-                <AddTask />
+                <AddTask fetchTasks={fetchTasks} />
                 <div className="tasks-list">
                     {taskList
                         .filter((task) => !task.isCompleted)

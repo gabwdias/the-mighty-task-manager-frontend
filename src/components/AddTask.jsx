@@ -7,7 +7,7 @@ import "./AddTask.scss";
 import CustomInput from "./CustomInputs";
 import CustomButton from "./CustomButton";
 
-const AddTask = () => {
+const AddTask = ({ fetchTasks }) => {
     const [task, setTask] = useState("");
 
     const onChange = (e) => {
@@ -24,6 +24,9 @@ const AddTask = () => {
                 description: task,
                 isCompleted: false,
             });
+
+            await fetchTasks();
+            setTask("");
         } catch (error) {
             console.log(error);
         }
