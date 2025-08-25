@@ -1,12 +1,32 @@
 import { useState } from "react";
+import { FaPlus } from "react-icons/fa";
+import axios from "axios";
+import { toast } from "react-hot-toast";
+
 import "./AddTask.scss";
 import CustomInput from "./CustomInputs";
+import CustomButton from "./CustomButton";
 
 const AddTask = () => {
     const [task, setTask] = useState("");
 
     const onChange = (e) => {
         setTask(e.target.value);
+    };
+
+    const handleTaskAddition = async () => {
+        try {
+            if (task.length === 0) {
+                return toast.error("The tasks is missing a description");
+            }
+
+            await axios.post("http://localhost:8000/tasks", {
+                description: task,
+                isCompleted: false,
+            });
+        } catch (error) {
+            console.log(error);
+        }
     };
 
     return (
@@ -17,6 +37,9 @@ const AddTask = () => {
                     value={task}
                     onChange={onChange}
                 />
+                <CustomButton onClick={handleTaskAddition}>
+                    <FaPlus size={14} color="#ffffff" />
+                </CustomButton>
             </div>
         </>
     );
