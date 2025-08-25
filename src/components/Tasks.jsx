@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./Tasks.scss";
+import AddTask from "./AddTask";
 import TaskItem from "./TaskItem";
 
 const Tasks = () => {
@@ -22,9 +23,10 @@ const Tasks = () => {
 
     return (
         <div className="tasks-container">
-            <h2>My Tasks</h2>
+            <h2>My latest tasks</h2>
             <div className="last-tasks">
                 <h3>Last tasks</h3>
+                <AddTask />
                 <div className="tasks-list">
                     {taskList
                         .filter((task) => !task.isCompleted)
