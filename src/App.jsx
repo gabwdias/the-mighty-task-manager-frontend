@@ -23,7 +23,7 @@ const App = () => {
     return (
         <>
             {taskList.map((task) => (
-                <TaskItem key={task.id} task={task} />
+                <TaskItem key={task._id} task={task} />
             ))}
         </>
     );
