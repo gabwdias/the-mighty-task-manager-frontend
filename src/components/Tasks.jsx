@@ -10,7 +10,6 @@ const Tasks = () => {
     const fetchTasks = async () => {
         try {
             const { data } = await axios.get("http://localhost:8000/tasks");
-            console.log(data);
             setTaskList(data);
         } catch (error) {
             console.log(error);
