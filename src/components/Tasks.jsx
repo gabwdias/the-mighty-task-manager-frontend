@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./Tasks.scss";
+import TaskItem from "./TaskItem";
 
 const Tasks = () => {
     const [taskList, setTaskList] = useState([]);
@@ -28,7 +29,7 @@ const Tasks = () => {
                     {taskList
                         .filter((task) => !task.isCompleted)
                         .map((lastTask) => (
-                            <p>{lastTask.description}</p>
+                            <TaskItem task={lastTask} />
                         ))}
                 </div>
             </div>
@@ -39,7 +40,7 @@ const Tasks = () => {
                     {taskList
                         .filter((task) => task.isCompleted)
                         .map((completedTask) => (
-                            <p>{completedTask.description}</p>
+                            <TaskItem task={completedTask} />
                         ))}
                 </div>
             </div>
