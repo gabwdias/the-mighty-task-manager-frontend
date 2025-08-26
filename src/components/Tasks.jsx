@@ -30,7 +30,11 @@ const Tasks = () => {
                     {taskList
                         .filter((task) => !task.isCompleted)
                         .map((lastTask) => (
-                            <TaskItem key={lastTask._id} task={lastTask} />
+                            <TaskItem
+                                key={lastTask._id}
+                                task={lastTask}
+                                fetchTasks={fetchTasks}
+                            />
                         ))}
                 </div>
             </div>
@@ -44,6 +48,7 @@ const Tasks = () => {
                             <TaskItem
                                 key={completedTask._id}
                                 task={completedTask}
+                                fetchTasks={fetchTasks}
                             />
                         ))}
                 </div>

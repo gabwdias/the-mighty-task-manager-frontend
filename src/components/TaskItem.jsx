@@ -1,7 +1,21 @@
-import "./TaskItem.scss";
 import { AiFillDelete } from "react-icons/ai";
+import axios from "axios";
+import toast from "react-hot-toast";
 
-const TaskItem = ({ task }) => {
+import "./TaskItem.scss";
+
+const TaskItem = ({ task, fetchTasks }) => {
+    const handleTaskDeletion = async () => {
+        try {
+            await axios.delete(`http://localhost:8000/tasks/${task._id}`);
+            await fetchTasks();
+            toast.success("The task was removed");
+        } catch (error) {
+            toast.error("There was an error deleting the task");
+            console.log(error);
+        }
+    };
+
     return (
         <>
             <div className="task-item-container">
@@ -28,7 +42,11 @@ const TaskItem = ({ task }) => {
                     </label>
                 </div>
                 <div className="delete">
-                    <AiFillDelete size={18} color="#ffffff" />
+                    <AiFillDelete
+                        size={18}
+                        color="#ffffff"
+                        onClick={handleTaskDeletion}
+                    />
                 </div>
             </div>
         </>
