@@ -40,6 +40,7 @@ const AddTask = ({ fetchTasks }) => {
                     label={"Add a task"}
                     value={task}
                     onChange={onChange}
+                    onEnterPress={handleTaskAddition}
                 />
                 <CustomButton onClick={handleTaskAddition}>
                     <FaPlus size={14} color="#ffffff" />
