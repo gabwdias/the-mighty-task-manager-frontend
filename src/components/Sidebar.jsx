@@ -6,7 +6,7 @@ import CustomButton from "./CustomButton";
 const Sidebar = () => {
     return (
         <div className="sidebar-container">
-            <img src="{logo}" alt="Mighty Task Manager" />
+            <img src={logo} alt="Mighty Task Manager" />
             <div className="sign-out">
                 <CustomButton>Log-out</CustomButton>
             </div>
