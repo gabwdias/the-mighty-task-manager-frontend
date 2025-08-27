@@ -16,6 +16,19 @@ const TaskItem = ({ task, fetchTasks }) => {
         }
     };
 
+    const handleTaskCompletionChange = async (e) => {
+        try {
+            await axios.patch(`http://localhost:8000/tasks/${task._id}`, {
+                isCompleted: e.target.checked,
+            });
+            fetchTasks();
+            toast.success("The task was updated");
+        } catch (error) {
+            toast.error("There was an errror updating the task status");
+            console.log(error);
+        }
+    };
+
     return (
         <>
             <div className="task-item-container">
@@ -31,6 +44,7 @@ const TaskItem = ({ task, fetchTasks }) => {
                         <input
                             type="checkbox"
                             defaultChecked={task.isCompleted}
+                            onChange={(e) => handleTaskCompletionChange(e)}
                         />
                         <span
                             className={
