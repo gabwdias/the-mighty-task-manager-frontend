@@ -8,7 +8,7 @@ const Login = () => {
         <div className="login-container">
             <img src={logo} alt="The Migthy Task Manager" />
             <div className="button-container">
-                <CustomButton>Entrar</CustomButton>
+                <CustomButton>Login</CustomButton>
             </div>
         </div>
     );
