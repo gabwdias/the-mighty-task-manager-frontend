@@ -29,6 +29,7 @@ const AddTask = ({ fetchTasks }) => {
             setTask("");
             toast.success("The task was added!");
         } catch (error) {
+            toast.error("Unable to add a task");
             console.log(error);
         }
     };

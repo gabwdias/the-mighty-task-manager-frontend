@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./Tasks.scss";
+import toast from "react-hot-toast";
+
 import AddTask from "./AddTask";
 import TaskItem from "./TaskItem";
 
@@ -12,6 +14,7 @@ const Tasks = () => {
             const { data } = await axios.get("http://localhost:8000/tasks");
             setTaskList(data);
         } catch (error) {
+            toast.error("Unable to retrieve the tasks");
             console.log(error);
         }
     };
