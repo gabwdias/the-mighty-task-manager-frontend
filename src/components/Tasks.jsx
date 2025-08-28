@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import "./Tasks.scss";
 import toast from "react-hot-toast";
@@ -19,6 +19,14 @@ const Tasks = () => {
         }
     };
 
+    const lastTasks = useMemo(() => {
+        return taskList.filter((task) => task.isCompleted === false);
+    }, [taskList]);
+
+    const completedTasks = useMemo(() => {
+        return taskList.filter((task) => task.isCompleted === true);
+    }, [taskList]);
+
     useEffect(() => {
         fetchTasks();
     }, []);
@@ -30,30 +38,26 @@ const Tasks = () => {
                 <h3>Last tasks</h3>
                 <AddTask fetchTasks={fetchTasks} />
                 <div className="tasks-list">
-                    {taskList
-                        .filter((task) => !task.isCompleted)
-                        .map((lastTask) => (
-                            <TaskItem
-                                key={lastTask._id}
-                                task={lastTask}
-                                fetchTasks={fetchTasks}
-                            />
-                        ))}
+                    {lastTasks.map((lastTask) => (
+                        <TaskItem
+                            key={lastTask._id}
+                            task={lastTask}
+                            fetchTasks={fetchTasks}
+                        />
+                    ))}
                 </div>
             </div>
 
             <div className="completed-tasks">
                 <h3>Completed tasks</h3>
                 <div className="tasks-list">
-                    {taskList
-                        .filter((task) => task.isCompleted)
-                        .map((completedTask) => (
-                            <TaskItem
-                                key={completedTask._id}
-                                task={completedTask}
-                                fetchTasks={fetchTasks}
-                            />
-                        ))}
+                    {completedTasks.map((completedTask) => (
+                        <TaskItem
+                            key={completedTask._id}
+                            task={completedTask}
+                            fetchTasks={fetchTasks}
+                        />
+                    ))}
                 </div>
             </div>
         </div>
