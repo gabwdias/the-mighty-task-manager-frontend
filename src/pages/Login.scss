@@ -6,12 +6,33 @@
     align-items: center;
 
     .login-logo {
-        width: 405px;
-        margin-bottom: 20px;
+        width: 80%;
+        max-width: 405px;
+        margin-bottom: 40px;
     }
 
-    .button-container {
-        width: 400px;
-        color: black;
+    .login-card {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(155, 155, 155, 0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 80%;
+        max-width: 400px;
+
+        .inputs-container {
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .button-container {
+            color: black;
+            width: 100%;
+        }
     }
 }
