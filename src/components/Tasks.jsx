@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import axios from "axios";
 import "./Tasks.scss";
 import toast from "react-hot-toast";
@@ -9,7 +9,7 @@ import TaskItem from "./TaskItem";
 const Tasks = () => {
     const [taskList, setTaskList] = useState([]);
 
-    const fetchTasks = async () => {
+    const fetchTasks = useCallback(async () => {
         try {
             const { data } = await axios.get("http://localhost:8000/tasks");
             setTaskList(data);
@@ -17,7 +17,7 @@ const Tasks = () => {
             toast.error("Unable to retrieve the tasks");
             console.log(error);
         }
-    };
+    }, []);
 
     const lastTasks = useMemo(() => {
         return taskList.filter((task) => task.isCompleted === false);
@@ -29,7 +29,7 @@ const Tasks = () => {
 
     useEffect(() => {
         fetchTasks();
-    }, []);
+    }, [fetchTasks]);
 
     return (
         <div className="tasks-container">
