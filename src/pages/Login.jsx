@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 import "./Login.scss";
 import logo from "../assets/images/logo.png";
@@ -9,10 +8,6 @@ import CustomInput from "../components/CustomInputs";
 
 const Login = () => {
     const navigate = useNavigate();
-    const [userName, setUserName] = useState("");
-    const [password, setPassword] = useState("");
-
-    const onChange = () => {};
 
     const handleSigninClick = () => {
         navigate("/");
@@ -28,8 +23,8 @@ const Login = () => {
 
             <div className="login-card">
                 <div className="inputs-container">
-                    <CustomInput label={"Email"} value={userName} />
-                    <CustomInput label={"Password"} value={password} />
+                    <CustomInput label={"Email"} value={""} />
+                    <CustomInput label={"Password"} value={""} />
                 </div>
 
                 <div className="button-container">
