@@ -11,7 +11,9 @@ const Tasks = () => {
 
     const fetchTasks = useCallback(async () => {
         try {
-            const { data } = await axios.get("http://localhost:8000/tasks");
+            const { data } = await axios.get(
+                `${import.meta.env.VITE_API_URL}/tasks`
+            );
             setTaskList(data);
         } catch (error) {
             toast.error("Unable to retrieve the tasks");

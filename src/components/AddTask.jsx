@@ -20,7 +20,7 @@ const AddTask = ({ fetchTasks }) => {
                 return toast.error("The tasks is missing a description");
             }
 
-            await axios.post("http://localhost:8000/tasks", {
+            await axios.post(`${import.meta.env.VITE_API_URL}/tasks`, {
                 description: task,
                 isCompleted: false,
             });
